@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grocery Genie ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+    <header>
+      <div class="logo-row">
+        <img src="grocery_genie_logo_100px.png" alt="Grocery Genie Logo" class="logo-img" />
+        <h1>Grocery Genie</h1>
+      </div>
+      <p class="tagline">Masukkan bahan di kulkasmu, dapatkan resep ajaib seketika ✨</p>
+    </header>
+
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" id="tab-ingredients" onclick="switchTab('ingredients')" role="tab" aria-selected="true">
+        <span class="tab-icon">🥕</span>
+        Bahan Saya
+        <span class="tab-badge" id="badge-ingredients" data-count="0">0</span>
+      </button>
+      <button class="tab-btn" id="tab-schedule" onclick="switchTab('schedule')" role="tab" aria-selected="false">
+        <span class="tab-icon">📅</span>
+        Jadwal Menu
+      </button>
+      <button class="tab-btn" id="tab-shopping" onclick="switchTab('shopping')" role="tab" aria-selected="false">
+        <span class="tab-icon">🛒</span>
+        Belanjaan
+        <span class="tab-badge" id="badge-shopping" data-count="0">0</span>
+      </button>
+    </nav>
+
+    <div class="tab-panel active" id="panel-ingredients">
+      <div class="card">
+        <div class="section-label"><span class="icon">🥕</span> Tambah Bahan</div>
+        <div class="input-row">
+          <input
+            class="ingredient-input"
+            id="ingredientInput"
+            type="text"
+            placeholder="cth: telur, ayam, bawang putih…"
+            autocomplete="off"
+          />
+          <button class="btn btn-add" id="addBtn" onclick="addIngredient()">
+            <span>＋</span> Tambah
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">
+          <span class="icon">📋</span> Daftar Bahan di Kulkas
+          <span class="counter-badge" id="counter">0</span>
+        </div>
+        <div class="ingredient-list" id="ingredientList">
+          <span class="empty-hint">Belum ada bahan yang ditambahkan.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="suggest-row">
+          <button class="btn btn-suggest" id="suggestBtn" onclick="handleSuggest()">
+            🪄 Cari Rekomendasi Resep
+          </button>
+          <button class="btn btn-clear" onclick="clearAll()">🗑 Kosongkan Kulkas</button>
+        </div>
+      </div>
+
+      <div class="card recipe-area" id="recipeArea">
+        <div class="section-label"><span class="icon">🍳</span> Rekomendasi Resep</div>
+        <div class="placeholder-box" id="recipePlaceholder">
+          <span class="ph-icon">🍽️</span>
+          <p>Tambahkan bahan-bahan yang kamu punya,<br>lalu tekan <strong>Cari Rekomendasi Resep</strong>!</p>
+        </div>
+        <div id="recipeResults" style="display:none;"></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-schedule">
+    <div class="schedule-layout">
+        <div class="card recipe-pool-card">
+        <div class="section-label"><span class="icon">💡</span> Tarik Resep ke Jadwal Hari</div>
+        <p class="section-desc">Gunakan mouse/sentuhan untuk melakukan <strong>Drag & Drop</strong> item resep ke daftar hari di bawah.</p>
+        <div class="recipe-pool" id="recipePool"></div>
+        </div>
+
+        <div class="card grid-card">
+        <div class="section-label" style="justify-content: space-between; display: flex; align-items: center; width: 100%;">
+            <span><span class="icon">📅</span> Agenda Masak Mingguan</span>
+            <button class="btn-sl-sm btn-clear-all-sl" onclick="resetWholeSchedule()" style="padding: 6px 14px;">🔄 Reset Jadwal</button>
+        </div>
+        <div class="schedule-grid" id="scheduleGrid"></div>
+        </div>
+    </div>
+    </div>
+
+    <div class="tab-panel" id="panel-shopping">
+    <div class="card">
+        <div class="section-label"><span class="icon">🛒</span> Daftar Belanja (*Shopping List*)</div>
+
+        <div class="sl-toolbar">
+        <div class="sl-progress-text" id="slProgressText">0 item</div>
+        <div class="sl-actions">
+            <button class="btn-sl-sm btn-copy-sl" onclick="copyShoppingListToClipboard()">📋 Salin List</button>
+            <button class="btn-sl-sm btn-clear-bought" onclick="clearBought()">✅ Hapus yang Sudah Dibeli</button>
+            <button class="btn-sl-sm btn-clear-all-sl" onclick="clearShoppingList()">🗑 Bersihkan Semua</button>
+        </div>
+        </div>
+
+        <div class="sl-progress-bar-track">
+        <div class="sl-progress-bar-fill" id="slProgressBar" style="width:0%"></div>
+        </div>
+
+        <ul class="sl-list" id="slList"></ul>
+    </div>
+    </div>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
